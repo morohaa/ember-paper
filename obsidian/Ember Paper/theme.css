@@ -1,0 +1,398 @@
+/* Ember Paper for Obsidian
+ * Based on Ember Paper and Ember Paper Night by morohaa.
+ * https://github.com/morohaa/ember-paper
+ */
+
+body.theme-light {
+  --color-base-00: #fbf8f2;
+  --color-base-05: #f9f5ed;
+  --color-base-10: #f3eee6;
+  --color-base-20: #eee9e1;
+  --color-base-25: #e9e2d8;
+  --color-base-30: #ded4c8;
+  --color-base-35: #d8d0c5;
+  --color-base-40: #cbb9a6;
+  --color-base-50: #a69a8d;
+  --color-base-60: #8c8175;
+  --color-base-70: #746b61;
+  --color-base-100: #1f1b16;
+  --accent-h: 15;
+  --accent-s: 57%;
+  --accent-l: 39%;
+
+  --ember-sienna: #c15f3c;
+  --ember-link: #9f452b;
+  --ember-link-hover: #b44b2f;
+  --ember-selection: #f2dfcf;
+  --ember-hover: rgba(193, 95, 60, 0.09);
+  --ember-card-background: #ede7df;
+  --ember-card-border: #d8d0c5;
+  --ember-quote-text: #655d55;
+  --ember-fence-text: #1c1815;
+  --ember-inline-code: #fce8df;
+  --ember-inline-code-outline: #e2d3c4;
+  --ember-inline-code-text: #9f452b;
+  --ember-table-header: #f3eee6;
+  --ember-table-stripe: rgba(243, 238, 230, 0.45);
+  --ember-table-rule: rgba(114, 105, 94, 0.26);
+  --ember-table-hover: rgba(188, 106, 58, 0.05);
+  --code-comment: #6f665d;
+  --code-keyword: #7b2ff7;
+  --code-string: #2f8f2f;
+  --code-value: #a6511a;
+  --code-property: #2c5ec6;
+}
+
+body.theme-dark {
+  --color-base-00: #202124;
+  --color-base-05: #232427;
+  --color-base-10: #25262a;
+  --color-base-20: #18191c;
+  --color-base-25: #2b2c30;
+  --color-base-30: #3b3d43;
+  --color-base-35: #484950;
+  --color-base-40: #555056;
+  --color-base-50: #79736d;
+  --color-base-60: #938d86;
+  --color-base-70: #aaa59d;
+  --color-base-100: #f1ede5;
+  --accent-h: 18;
+  --accent-s: 71%;
+  --accent-l: 64%;
+  --text-on-accent: #202124;
+
+  --ember-sienna: #e58b63;
+  --ember-link: #f0a080;
+  --ember-link-hover: #e58b63;
+  --ember-selection: #5a382d;
+  --ember-hover: rgba(229, 139, 99, 0.12);
+  --ember-card-background: #343842;
+  --ember-card-border: #4c515b;
+  --ember-quote-text: #c2bbb2;
+  --ember-fence-text: #e2ddd4;
+  --ember-inline-code: #302a29;
+  --ember-inline-code-outline: #59423a;
+  --ember-inline-code-text: #f0a080;
+  --ember-table-header: #25272b;
+  --ember-table-stripe: #25272b;
+  --ember-table-rule: rgba(215, 210, 201, 0.16);
+  --ember-table-hover: rgba(229, 139, 99, 0.1);
+  --code-comment: #938d86;
+  --code-keyword: #d7a6ff;
+  --code-string: #9fd39f;
+  --code-value: #f0b27d;
+  --code-property: #8db8ee;
+}
+
+body:is(.theme-light, .theme-dark) {
+  /* Obsidian's font override settings take precedence over the theme stacks. */
+  --font-text-theme: "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Hiragino Sans GB", "SimSun", serif;
+  --font-interface-theme: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-monospace-theme: Menlo, Monaco, "SF Mono", Consolas, "Sarasa Mono SC", "Cascadia Code", monospace;
+
+  --background-secondary-alt: var(--color-base-10);
+  --background-modifier-hover: var(--ember-hover);
+  --background-modifier-form-field: var(--color-base-05);
+  --text-accent: var(--ember-link);
+  --text-accent-hover: var(--ember-link-hover);
+  --text-selection: var(--ember-selection);
+  --text-highlight-bg: var(--ember-selection);
+  --nav-item-background-active: var(--ember-selection);
+  --nav-item-color-active: var(--ember-link);
+  --menu-background: var(--color-base-10);
+  --prompt-background: var(--color-base-10);
+  --modal-background: var(--background-primary);
+  --tab-container-background: var(--color-base-10);
+
+  --line-height-normal: 1.72;
+  --heading-spacing: 1.7rem;
+  --p-spacing: 0.96em;
+  --file-line-width: 744px;
+  --h1-size: 2.18em;
+  --h2-size: 1.58em;
+  --h3-size: 1.3em;
+  --h4-size: 1.12em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h1-line-height: 1.18;
+  --h2-line-height: 1.25;
+  --h3-line-height: 1.35;
+  --h1-letter-spacing: -0.035em;
+  --h2-letter-spacing: -0.018em;
+  --h3-letter-spacing: -0.018em;
+  --h4-letter-spacing: -0.018em;
+  --h5-letter-spacing: -0.018em;
+  --h6-letter-spacing: -0.018em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+  --h2-color: var(--ember-sienna);
+  --h3-color: var(--ember-link);
+  --h6-color: var(--text-muted);
+  --bold-modifier: 300;
+  --bold-color: var(--color-base-100);
+  --hr-thickness: 1px;
+  --link-decoration: none;
+  --link-external-decoration: none;
+  --link-decoration-thickness: 1px;
+  --link-weight: 600;
+  --link-unresolved-opacity: 0.8;
+  --list-marker-color: var(--ember-sienna);
+
+  --ember-card-radius: 8px;
+  --ember-card-accent-width: 3px;
+  --ember-card-padding-block: 0.95rem;
+  --ember-card-padding-inline: 1.1rem;
+
+  --blockquote-color: var(--ember-quote-text);
+  --blockquote-background-color: var(--ember-card-background);
+  --blockquote-border-color: var(--ember-sienna);
+  --blockquote-border-thickness: var(--ember-card-accent-width);
+
+  --code-background: var(--ember-card-background);
+  --code-normal: var(--ember-fence-text);
+  --code-border-color: var(--ember-card-border);
+  --code-border-width: 1px;
+  --code-radius: var(--ember-card-radius);
+  --code-size: 0.88em;
+  --code-function: var(--code-keyword);
+  --code-operator: var(--code-normal);
+  --code-tag: var(--code-property);
+
+  --table-header-background: var(--ember-table-header);
+  --table-header-background-hover: var(--ember-table-header);
+  --table-header-border-color: var(--background-modifier-border);
+  --table-header-border-width: 0px;
+  --table-header-weight: 700;
+  --table-header-font: var(--font-text);
+  --table-header-size: 0.93em;
+  --table-text-size: 0.93em;
+  --table-border-color: var(--ember-table-rule);
+  --table-column-first-border-width: 0px;
+  --table-column-last-border-width: 0px;
+  --table-row-last-border-width: 0px;
+  --table-row-alt-background: transparent;
+  --table-row-alt-background-hover: var(--ember-table-hover);
+  --table-row-background-hover: var(--ember-table-hover);
+  --table-line-height: 1.56;
+  --table-cell-vertical-alignment: top;
+}
+
+.workspace-split.mod-root .view-content > :is(.markdown-preview-view, .markdown-source-view.is-live-preview) {
+  font-kerning: normal;
+}
+
+.workspace-split.mod-root .view-content > .markdown-preview-view,
+.workspace-split.mod-root .view-content > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller {
+  --file-margins: 48px 38px 32px;
+}
+
+.inline-title:not([data-level]) {
+  letter-spacing: var(--h1-letter-spacing);
+}
+
+.markdown-preview-view .markdown-preview-sizer > div:has(> h1) > h1 {
+  margin-block-start: 0;
+  margin-block-end: 1.15rem;
+}
+
+.markdown-rendered h2,
+.markdown-source-view.is-live-preview .cm-line.HyperMD-header-2 {
+  padding-block-end: 0.42em;
+  border-block-end: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered h2 {
+  margin-block: 2.2rem 0.9rem;
+}
+
+.markdown-rendered h3 {
+  margin-block: 1.7rem 0.55rem;
+}
+
+.markdown-rendered :is(h4, h5, h6) {
+  margin-block: 1.35rem 0.45rem;
+}
+
+.markdown-rendered li {
+  line-height: 1.64;
+}
+
+.markdown-rendered :is(ul, ol) li::marker {
+  color: var(--list-marker-color);
+  font-weight: 700;
+}
+
+.markdown-rendered a,
+.markdown-source-view.is-live-preview .cm-underline {
+  text-underline-offset: 3px;
+}
+
+.markdown-rendered hr {
+  margin-block: 2.1rem;
+  opacity: 0.9;
+}
+
+.markdown-rendered :is(blockquote, pre) {
+  margin-block: 1.25em 1.35em;
+  padding: var(--ember-card-padding-block) var(--ember-card-padding-inline);
+  border: 1px solid var(--ember-card-border);
+  border-radius: var(--ember-card-radius);
+}
+
+.markdown-rendered blockquote {
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+}
+
+.markdown-rendered blockquote blockquote {
+  margin-block: 0.85em;
+}
+
+/* CodeMirror gives each editable quote line its own box. Close the frame at the ends. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:where(:not(.HyperMD-callout, .HyperMD-codeblock)) {
+  background-color: var(--blockquote-background-color);
+  color: var(--blockquote-color);
+  padding-inline: calc(var(--ember-card-padding-inline) - 0.45rem) var(--ember-card-padding-inline);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:where(:not(.HyperMD-callout, .HyperMD-codeblock))::before {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: auto;
+  border: 1px solid var(--ember-card-border);
+  border-block-width: var(--ember-quote-top-border, 0px) var(--ember-quote-bottom-border, 0px);
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  border-radius: inherit;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:where(:not(.HyperMD-callout, .HyperMD-codeblock, .HyperMD-quote:not(.HyperMD-callout, .HyperMD-codeblock) + *)) {
+  --ember-quote-top-border: 1px;
+  padding-block-start: calc(var(--ember-card-padding-block) + var(--ember-quote-top-border));
+  border-start-start-radius: var(--ember-card-radius);
+  border-start-end-radius: var(--ember-card-radius);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:where(:not(.HyperMD-callout, .HyperMD-codeblock, :has(+ .HyperMD-quote:not(.HyperMD-callout, .HyperMD-codeblock)))) {
+  --ember-quote-bottom-border: 1px;
+  padding-block-end: calc(var(--ember-card-padding-block) + var(--ember-quote-bottom-border));
+  border-end-start-radius: var(--ember-card-radius);
+  border-end-end-radius: var(--ember-card-radius);
+}
+
+.markdown-rendered pre {
+  --code-white-space: pre;
+  border-block-start: var(--ember-card-accent-width) solid var(--ember-sienna);
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.markdown-rendered pre code {
+  display: block;
+}
+
+/* CodeMirror flags the opening fence with a background class in both editing modes. */
+.markdown-source-view.mod-cm6 div.HyperMD-codeblock-begin-bg {
+  border-top-color: var(--ember-sienna);
+  border-top-width: var(--ember-card-accent-width);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock {
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
+  padding-inline: var(--ember-card-padding-inline);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  padding-block-start: var(--ember-card-padding-block);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  padding-block-end: var(--ember-card-padding-block);
+}
+
+/* Keep the app's different corner shapes for the opening and closing backticks. */
+.markdown-rendered :not(pre) > :is(code, tt),
+.markdown-source-view.is-live-preview .cm-line:not(.HyperMD-codeblock) .cm-inline-code:not(.cm-hmd-indented-code) {
+  --code-background: var(--ember-inline-code);
+  --code-border-color: var(--ember-inline-code-outline);
+  --code-normal: var(--ember-inline-code-text);
+  --code-radius: 4px;
+  box-decoration-break: clone;
+}
+
+.markdown-rendered tt {
+  font-family: var(--font-monospace);
+  font-size: var(--code-size);
+  color: var(--code-normal);
+  background: var(--code-background);
+  border: var(--code-border-width) solid var(--code-border-color);
+  border-radius: var(--code-radius);
+  padding: 0.15em 0.3em;
+}
+
+.markdown-rendered mark {
+  border-radius: 3px;
+  padding: 0.08em 0.2em;
+}
+
+.markdown-rendered img,
+.markdown-source-view.is-live-preview .image-embed img {
+  border-radius: 6px;
+}
+
+.markdown-rendered:not(.cm-table-widget) table {
+  width: 100%;
+  margin-block: 1.35em;
+  border: 1px solid var(--background-modifier-border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.markdown-rendered :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: 10px 12px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.markdown-rendered :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
+  border-inline-width: 0;
+  border-block-start-width: 0;
+}
+
+.markdown-rendered tbody tr:nth-child(even):not(:hover),
+.markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(even):not(:hover) {
+  background-color: var(--ember-table-stripe);
+}
+
+.tree-item-self.is-active:is(.nav-file-title, .nav-folder-title) {
+  box-shadow: inset 3px 0 var(--ember-sienna);
+}
+
+@media (max-width: 768px) {
+  .workspace-split.mod-root .view-content > .markdown-preview-view,
+  .workspace-split.mod-root .view-content > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller {
+    --file-margins: 30px 20px 24px;
+  }
+
+  :is(.markdown-preview-view, .markdown-source-view) {
+    --h1-size: 1.9em;
+    --h2-size: 1.42em;
+    --inline-title-size: var(--h1-size);
+  }
+
+  .markdown-rendered h2 {
+    margin-block-start: 1.8rem;
+  }
+}
